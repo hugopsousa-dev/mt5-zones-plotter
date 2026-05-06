@@ -1,0 +1,15 @@
+# MetaTrader 5 / MQL5
+*.ex5
+*.ex4
+*.tpl
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+*~
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.bak
