@@ -70,26 +70,13 @@ Resumo em tempo real:
 
 ---
 
-## Estrutura do projeto
+## Arquivos do repositório
 
-```
-mt5-zones-plotter/
-├── ZonesPlotter.mq5            # Indicador principal (renderização + reaction mapping)
-├── include/
-│   ├── SmartMoneyCommon.mqh    # Utilities (clean symbol, pip size, JSON, atomic write)
-│   └── SMC_Zones.mqh           # Motor de detecção de zonas (port 1:1 do Python)
-├── docs/
-│   └── images/
-│       └── chart-overview.png
-├── LICENSE
-└── README.md
-```
-
-O indicador é dividido em três camadas independentes:
-
-1. **`ZonesPlotter.mq5`** — toda a renderização, reaction tracking e scoring dinâmico
-2. **`SMC_Zones.mqh`** — detecção pura de zonas e absorções institucionais (port 1:1 dos algoritmos em Python do meu pipeline de treino)
-3. **`SmartMoneyCommon.mqh`** — utilities compartilhados (limpeza de símbolo, cálculo de pip, helpers de JSON)
+| Arquivo | Onde instalar no MT5 | O que faz |
+|---|---|---|
+| [`ZonesPlotter.mq5`](ZonesPlotter.mq5) | `MQL5/Indicators/` | Indicador principal — renderização, reaction tracking e scoring dinâmico |
+| [`SMC_Zones.mqh`](SMC_Zones.mqh) | `MQL5/Include/` | Motor de detecção de zonas e absorções institucionais (port 1:1 dos algoritmos em Python do meu pipeline de treino) |
+| [`SmartMoneyCommon.mqh`](SmartMoneyCommon.mqh) | `MQL5/Include/` | Utilities compartilhados (limpeza de símbolo, cálculo de pip, helpers de JSON) |
 
 > O `SmartMoneyCommon.mqh` também contém helpers de I/O que outros indicadores do meu projeto usam para integração com um dashboard externo. **O `ZonesPlotter` em si não usa nada disso** — ele só importa as utilities puras (símbolo, pip, ATR). Para fins de compilar e usar este indicador, os 3 arquivos deste repositório são suficientes e funcionam 100% offline.
 
@@ -100,8 +87,9 @@ O indicador é dividido em três camadas independentes:
 1. Clone ou baixe este repositório.
 2. No MetaTrader 5, abra **Arquivo → Abrir Pasta de Dados**.
 3. Copie:
-   - `ZonesPlotter.mq5` para `MQL5/Indicators/`
-   - `include/SmartMoneyCommon.mqh` e `include/SMC_Zones.mqh` para `MQL5/Include/`
+   - `ZonesPlotter.mq5` → `MQL5/Indicators/`
+   - `SmartMoneyCommon.mqh` → `MQL5/Include/`
+   - `SMC_Zones.mqh` → `MQL5/Include/`
 4. Na janela **Navegador** do MT5, clique direito em **Indicadores → Atualizar**.
 5. Arraste **ZonesPlotter** para o gráfico desejado.
 
